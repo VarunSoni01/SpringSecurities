@@ -13,6 +13,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
@@ -79,7 +80,8 @@ public class SecurityConfig {
     @Bean
     public AuthenticationProvider authenticationProvider(){ // This method will define the authentication provider for the application, disable the default authentication provider provided by Spring Security
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(); // DaoAuthenticationProvider is an implementation of AuthenticationProvider that retrieves user details from a UserDetailsService
-        provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance()); // NoOpPasswordEncoder is used to store passwords in plain text, not recommended for production use
+//        provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance()); // NoOpPasswordEncoder is used to store passwords in plain text, not recommended for production use
+        provider.setPasswordEncoder(new BCryptPasswordEncoder(10)); // Using BCryptPasswordEncoder to encode passwords with a strength of 10
         provider.setUserDetailsService(userDetailsService);
         return provider;
     }
